@@ -1,29 +1,27 @@
-# Architecture notes
+# Architecture
 
-## Runtime model
+## Runtime
 
-Canopi Repository Hub is currently a static, browser-rendered application. It does not use React, Next.js, a bundler, or a server-side runtime.
+This is a static browser application using HTML, CSS, and vanilla JavaScript. It currently has no bundler, framework, or server runtime.
 
-The root `index.html` is the entry point. It loads the Supabase JavaScript UMD bundle, then the application configuration, authentication layer, and application code in dependency order.
+The root `index.html` loads Supabase JS, then `src/config/supabase.js`, `src/auth/auth.js`, and `src/app/main.js` in that order. These are classic scripts; preserve their load order and the app's existing closure boundaries.
 
-## Responsibility boundaries
+## Ownership
 
-- `src/config.js`: public Supabase URL and anon key, plus client-side feature configuration. Never place privileged credentials here.
-- `src/auth.js`: creates the Supabase client, manages sign-in/password flows, and exposes the authenticated client to the application.
-- `src/app.js`: application routing, content catalogs, uploads and document viewing, search, task board, and home dashboard.
-- `src/styles.css`: shared design tokens, layout, components, and responsive styling.
-- `public/assets/`: static brand assets.
-- `public/files/`: downloadable templates linked by the app.
-- `supabase/schema.sql`: database schema, functions, RLS policies, and realtime setup.
-- `supabase/slack_alerts.sql`: optional scheduled Slack notifications.
-- `docs/`: setup and architecture documentation.
+- `src/config/supabase.js`: public Supabase URL and anon key only.
+- `src/auth/auth.js`: authentication client and session lifecycle.
+- `src/app/main.js`: current application runtime. It still contains several feature areas in one closure; extracting those safely is a separate code-level refactor that requires regression testing.
+- `src/styles.css`: single stylesheet entry point.
+- `src/styles/`: CSS grouped by base styles, layout, home, content, viewer/dialogs, and tasks.
+- `public/assets/`: brand assets.
+- `public/files/`: existing downloadable templates.
+- `supabase/`: database schema and scheduled Slack alert SQL.
+- `docs/`: repository documentation.
 
-## Important deployment and security notes
+## Security
 
-The site is static, so anything bundled in `src/` or `public/` can be fetched by a visitor who knows its URL. The sign-in screen is not a security boundary for built-in page content or downloadable templates. Keep sensitive company information in properly permissioned Supabase-backed storage or another access-controlled system.
+Static files are public to anyone who can reach their URLs. A sign-in screen does not protect built-in content or files in `public/`. Keep sensitive information in access-controlled services. The Supabase anon key is designed for browser use; RLS and Storage policies are the actual access controls. Never expose a service-role key or Slack webhook secret.
 
-The Supabase anon key is intended for browser use. Access must be controlled by Row Level Security and Storage policies. Never commit the service-role key or Slack webhook secret.
+## Future app modularization
 
-## Future modularization
-
-The existing application behavior is still concentrated in `src/app.js`. This structural pass groups files by responsibility without changing the runtime model or introducing a build tool. A later code-level refactor can extract task-board, document-library, search, and navigation modules behind explicit interfaces, with regression checks between each extraction.
+The current JavaScript app is intentionally kept intact during this structural pass to avoid breaking cross-feature references and user workflows. Next, extract feature modules behind explicit shared interfaces and add regression checks for routing, search, document viewing/uploads, task ownership, realtime updates, and reminders before retiring the legacy entry file.

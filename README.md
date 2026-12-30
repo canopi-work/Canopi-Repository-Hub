@@ -6,27 +6,27 @@ Internal team repository for Canopi's policies, SOPs, projects, meeting notes, r
 
 - Static HTML, CSS, and vanilla JavaScript
 - Supabase Authentication, Postgres, Realtime, and Storage
-- GitHub Pages (or another static host)
-
-There is no Node.js build step or package manager in the current application. Keep the site deployable as static files.
+- GitHub Pages or another static host; no build step is required
 
 ## Repository layout
 
 ```text
 .
-├── index.html             # Static site entry point
+├── index.html
+├── README.md
 ├── src/
-│   ├── app.js             # Application routes and feature behavior
-│   ├── auth.js            # Supabase sign-in and session handling
-│   ├── config.js          # Public Supabase project configuration
-│   └── styles.css         # Application styles
+│   ├── app/main.js             # Application entry point and current app runtime
+│   ├── auth/auth.js            # Supabase sign-in and session handling
+│   ├── config/supabase.js      # Public Supabase browser configuration
+│   ├── styles.css              # CSS entry point
+│   └── styles/                 # Base, layout, home, content, viewer, and task styles
 ├── public/
-│   ├── assets/            # Logos and icons
-│   ├── files/             # Downloadable team templates
+│   ├── assets/                 # Brand assets and icons
+│   ├── files/                  # Existing downloadable templates
 │   └── favicon.ico
 ├── supabase/
-│   ├── schema.sql         # Database tables, functions, policies, realtime
-│   └── slack_alerts.sql   # Optional scheduled Slack task alerts
+│   ├── schema.sql
+│   └── slack_alerts.sql
 └── docs/
     ├── architecture.md
     └── setup.md
@@ -34,14 +34,12 @@ There is no Node.js build step or package manager in the current application. Ke
 
 ## Local development
 
-Open `index.html` through a local static web server. The application loads Supabase JS from its CDN and reads the project URL and anon key from `src/config.js`.
+Serve the repository root with a static web server and open `index.html`. The app loads Supabase JS from its CDN.
 
-Do not put service-role keys, webhook URLs, passwords, or other secrets in client-side files. Supabase row-level security and Storage policies must enforce access.
+Never commit service-role keys, passwords, webhook URLs, or other secrets. Supabase RLS and Storage policies must enforce data access.
 
 ## Deployment
 
-The repository is designed for a static host. Keep `index.html` at the repository root and ensure the host publishes the repository root (not only the `public/` directory). Update the cache-busting version strings in `index.html` when publishing changes to scripts or styles.
+Publish the repository root as a static site. Keep `index.html` at the root. Update cache-busting version strings in `index.html` when publishing changes to scripts or styles.
 
-## Setup and maintenance
-
-See [Supabase and application setup](docs/setup.md) and [Architecture notes](docs/architecture.md).
+See [setup](docs/setup.md) and [architecture](docs/architecture.md).
