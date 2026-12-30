@@ -1,0 +1,26 @@
+name: Validate repository app
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify generated app bundle
+        run: node scripts/build-app.js --check
+      - name: Check JavaScript syntax
+        run: node --check src/app/main.js
+      - name: Verify app entry paths
+        run: |
+          test -f index.html
+          test -f src/app/main.js
+          test -f src/auth/auth.js
+          test -f src/config/supabase.js
+          test -f public/files/Canopi_Presentation_Template.pptx

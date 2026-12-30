@@ -2,15 +2,15 @@
 
 ## Runtime
 
-This is a static browser application using HTML, CSS, and vanilla JavaScript. It currently has no bundler, framework, or server runtime.
-
-The root `index.html` loads Supabase JS, then `src/config/supabase.js`, `src/auth/auth.js`, and `src/app/main.js` in that order. These are classic scripts; preserve their load order and the app's existing closure boundaries.
+This is a static browser application using HTML, CSS, and vanilla JavaScript. It does not require a framework, server runtime, or bundler at deployment time. The root `index.html` loads Supabase JS, then `src/config/supabase.js`, `src/auth/auth.js`, and the generated `src/app/main.js` in that order.
 
 ## Ownership
 
 - `src/config/supabase.js`: public Supabase URL and anon key only.
 - `src/auth/auth.js`: authentication client and session lifecycle.
-- `src/app/main.js`: current application runtime. It still contains several feature areas in one closure; extracting those safely is a separate code-level refactor that requires regression testing.
+- `src/app/sections/`: ordered source sections for app bootstrap/catalog data, SharePoint route data, shared rendering, route/search indexes, static content, document uploads/viewer, task board, and home/router.
+- `src/app/main.js`: generated browser entry point. Rebuild it with `node scripts/build-app.js`; do not edit it directly.
+- `scripts/build-app.js`: deterministic source concatenation and bundle consistency check (`--check`).
 - `src/styles.css`: single stylesheet entry point.
 - `src/styles/`: CSS grouped by base styles, layout, home, content, viewer/dialogs, and tasks.
 - `public/assets/`: brand assets.
@@ -18,10 +18,12 @@ The root `index.html` loads Supabase JS, then `src/config/supabase.js`, `src/aut
 - `supabase/`: database schema and scheduled Slack alert SQL.
 - `docs/`: repository documentation.
 
-## Security
+## Security and data preservation
 
 Static files are public to anyone who can reach their URLs. A sign-in screen does not protect built-in content or files in `public/`. Keep sensitive information in access-controlled services. The Supabase anon key is designed for browser use; RLS and Storage policies are the actual access controls. Never expose a service-role key or Slack webhook secret.
 
-## Future app modularization
+The repository's downloadable templates remain in `public/files/`. User-uploaded documents are stored in Supabase Storage and its `documents` table; repository restructuring must not modify or migrate those records or storage objects.
 
-The current JavaScript app is intentionally kept intact during this structural pass to avoid breaking cross-feature references and user workflows. Next, extract feature modules behind explicit shared interfaces and add regression checks for routing, search, document viewing/uploads, task ownership, realtime updates, and reminders before retiring the legacy entry file.
+## JavaScript organization
+
+The application still executes inside one IIFE because its features share private state and helpers. The source is divided into ordered sections, not independently loaded ES modules. The build script assembles those sections into the single browser entry file. This keeps the static deployment simple while making each feature area easier to locate and edit. Moving to independently scoped ES modules should only happen as a separate refactor with explicit interfaces and regression coverage.
