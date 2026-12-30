@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Canopi Repository</title>
 <meta name="description" content="Canopi's internal team repository — SOPs, policies, projects, meeting notes, and resources.">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="public/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="public/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="public/assets/apple-touch-icon.png">
 <!-- ?v= forces browsers to fetch fresh files after an update: change it whenever styles.css or a .js file changes. -->
-<link rel="stylesheet" href="styles.css?v=20261106d">
+<link rel="stylesheet" href="src/styles.css?v=20261231a">
 </head>
 <body>
 <div class="auth-screen" id="auth-screen">
   <div class="auth-card">
-    <span class="auth-logo"><img src="assets/canopi-logo.png" alt=""></span>
+    <span class="auth-logo"><img src="public/assets/canopi-logo.png" alt=""></span>
     <h1>Canopi Repository</h1>
     <div id="auth-body"><p class="auth-note">Loading&hellip;</p></div>
   </div>
@@ -24,7 +24,7 @@
 
     <aside class="sidebar">
       <a href="#home" class="sidebar-brand">
-        <span class="sidebar-brand-mark"><img src="assets/canopi-logo.png" alt="Canopi"></span>
+        <span class="sidebar-brand-mark"><img src="public/assets/canopi-logo.png" alt="Canopi"></span>
         <span class="sidebar-brand-name">Canopi</span>
       </a>
       <nav class="sidebar-nav" id="sidebar-nav"></nav>
@@ -39,8 +39,8 @@
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=20261106d"></script>
-<script src="auth.js?v=20261106d"></script>
-<script src="app.js?v=20261106d"></script>
+<script src="src/config.js?v=20261231a"></script>
+<script src="src/auth.js?v=20261231a"></script>
+<script src="src/app.js?v=20261231a"></script>
 </body>
 </html>

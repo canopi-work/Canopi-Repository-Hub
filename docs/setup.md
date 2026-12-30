@@ -18,13 +18,13 @@ Supabase itself can't host the site's pages (its storage serves `.html` as plain
 ## One-time setup (about 15 minutes)
 
 1. **Create a project** at [supabase.com](https://supabase.com) (the free plan is fine).
-2. **Create the database tables and storage bucket.** Go to SQL Editor > New query, paste in all of [`supabase/schema.sql`](supabase/schema.sql), and click Run.
+2. **Create the database tables and storage bucket.** Go to SQL Editor > New query, paste in all of [`supabase/schema.sql`](../supabase/schema.sql), and click Run.
 3. **Make it invite-only.** Go to Authentication > Sign In / Providers. Keep **Email** enabled and turn **off** "Allow new users to sign up".
 4. **Tell Supabase where the site lives.** Go to Authentication > URL Configuration.
    - Site URL: the site's address, e.g. `https://canopi-work.github.io/Canopi-Repository-Hub/`
    - Redirect URLs: add the same address.
 5. **(Optional) Set up email sending.** Skip this to run in no-email mode (see "Adding members"). Supabase's built-in email only sends to members of your Supabase team, and only a few emails per hour, so invites to regular staff won't arrive. Go to Authentication > Emails > SMTP Settings and enter your mail provider's SMTP details (for example Microsoft 365, Google Workspace, Resend, or SendGrid).
-6. **Connect the site.** Go to Project Settings > API. Copy the **Project URL** and the **anon public** key into [`config.js`](config.js), then commit. The anon key is meant to be public; the database rules in `schema.sql` decide what people can do.
+6. **Connect the site.** Go to Project Settings > API. Copy the **Project URL** and the **anon public** key into [`src/config.js`](../src/config.js), then commit. The anon key is meant to be public; the database rules in `schema.sql` decide what people can do.
 
 ## Updating the database after a site update
 
@@ -32,7 +32,7 @@ If a site update changes `supabase/schema.sql`, open SQL Editor > New query, pas
 
 ## Adding members
 
-The site starts in **no-email mode** (`emailEnabled: false` in `config.js`): an admin creates each account and hands out a temporary password.
+The site starts in **no-email mode** (`emailEnabled: false` in `src/config.js`): an admin creates each account and hands out a temporary password.
 
 1. Go to Authentication > Users > **Add user** > **Create new user**.
 2. Enter the member's email and a temporary password, tick **Auto Confirm User**, and click **Create user**.
@@ -52,7 +52,7 @@ where email = 'name@canopi.work';
 
 To remove someone, delete them under Authentication > Users. Their uploads stay on the site.
 
-**Turning on email later:** once SMTP is set up (step 5), set `emailEnabled: true` in `config.js`. Then "Email me a sign-in link", "Forgot password?" and email invites (Add user > Send invitation) all work.
+**Turning on email later:** once SMTP is set up (step 5), set `emailEnabled: true` in `src/config.js`. Then "Email me a sign-in link", "Forgot password?" and email invites (Add user > Send invitation) all work.
 
 ## Admins
 
@@ -65,7 +65,7 @@ select id from auth.users where email = 'name@canopi.work';
 
 ## Good to know
 
-- **Uploads are private; the built-in pages are not fully private.** The sign-in screen hides the site, but the page text inside `app.js` and the template files in `files/` are still plain files on GitHub Pages. Anyone who knows their exact address can download them, and the GitHub repo itself is public. Uploaded documents don't have this problem. Don't add sensitive text to `app.js` or `files/`; upload it instead.
+- **Uploads are private; the built-in pages are not fully private.** The sign-in screen hides the site, but the page text inside `src/app.js` and the template files in `files/` are still plain files on GitHub Pages. Anyone who knows their exact address can download them, and the GitHub repo itself is public. Uploaded documents don't have this problem. Don't add sensitive text to `src/app.js` or `files/`; upload it instead.
 - **1:1 notes pages keep the Microsoft Forms "Contribute" button.** Uploads are visible to every member, and those notes must stay private to the two people involved.
 - **File size:** up to 50 MB per file (the Supabase free-plan limit). Free plan storage is 1 GB in total.
 
@@ -84,7 +84,7 @@ Slack alerts are optional and set up separately:
      else perform vault.update_secret(sid, 'PASTE-WEBHOOK-URL'); end if;
    end $$;
    ```
-3. Run all of [`supabase/slack_alerts.sql`](supabase/slack_alerts.sql). Every 5 minutes it posts once when an unfinished task is due within 24 hours, and once when it's overdue.
+3. Run all of [`supabase/slack_alerts.sql`](../supabase/slack_alerts.sql). Every 5 minutes it posts once when an unfinished task is due within 24 hours, and once when it's overdue.
 4. To @mention owners, add each person's Slack member ID (Slack profile > ⋮ > **Copy member ID**):
    ```sql
    insert into public.slack_members (email, slack_user_id) values

@@ -71,7 +71,7 @@
     { title: 'Retrospective Template', file: 'Retrospective_Template.docx' },
     { title: 'Risk Register Template', file: 'Risk_Register_Template.docx' },
     { title: 'Status Report Template', file: 'Status_Report_Template.docx' },
-  ].map((t) => ({ title: t.title, tag: 'Published v1', tagClass: 'tag-accent', href: 'files/' + t.file }));
+  ].map((t) => ({ title: t.title, tag: 'Published v1', tagClass: 'tag-accent', href: 'public/files/' + t.file }));
 
   const RESOURCE_TEMPLATES = [
     { title: 'Email templates (candidate outreach, client comms, etc.)', file: 'Email_Templates.docx' },
@@ -80,7 +80,7 @@
     { title: 'Proposal template', file: 'Proposal_Template.docx' },
     { title: 'SOP / process doc template', file: 'SOP_Process_Doc_Template.docx' },
     { title: 'PPT Template (Standard)', file: 'PPT_Template_Standard.pptx' },
-  ].map((t) => ({ title: t.title, tag: 'Published v1', tagClass: 'tag-accent', href: 'files/' + t.file }));
+  ].map((t) => ({ title: t.title, tag: 'Published v1', tagClass: 'tag-accent', href: 'public/files/' + t.file }));
 
   const RESOURCE_FORMS = [
     { title: 'Equipment request form', tag: 'Published v1', tagClass: 'tag-accent', href: 'https://forms.cloud.microsoft/r/F1nUn2DV3J' },
@@ -566,7 +566,7 @@
       crumb([{ label: 'Home', route: 'home' }, { label: 'Meetings', route: 'meetings' }, { label: 'One-on-One Minutes' }]) +
       '<h1>One-on-One Minutes</h1>' +
       '<p class="section-lead">The minutes template is downloadable here. Recurring notes are organized by pair, private to the two people involved.</p>' +
-      '<div class="doclist">' + docRowHTML({ title: '1:1 Minutes Template', tag: 'Published v1', tagClass: 'tag-accent', href: 'files/Standard_Minutes_Template.docx', hrefDownload: true }) + '</div>' +
+      '<div class="doclist">' + docRowHTML({ title: '1:1 Minutes Template', tag: 'Published v1', tagClass: 'tag-accent', href: 'public/files/Standard_Minutes_Template.docx', hrefDownload: true }) + '</div>' +
       '<p class="eyebrow" style="margin-top:var(--space-6)">Recurring notes</p>' +
       '<div class="section-cards">' + sectionCardHTML({ label: 'Recurring 1:1 Notes', route: 'meetings-1on1-recurring', icon: ICON_USERS }) + '</div>',
     'kb-sops': () => docListHTML(
@@ -644,7 +644,7 @@
     // meetings
     { title: 'Cross-Team (Product \u00d7 Engineering) Sync Notes', meta: 'Meetings \u203a Team Meetings', route: 'meetings-team-crossteam' },
     { title: 'Weekly Team Meeting Notes', meta: 'Meetings \u203a Team Meetings', route: 'meetings-team-weekly' },
-    { title: '1:1 Minutes Template', meta: 'Meetings \u203a One-on-One Minutes', href: 'files/Standard_Minutes_Template.docx', download: true },
+    { title: '1:1 Minutes Template', meta: 'Meetings \u203a One-on-One Minutes', href: 'public/files/Standard_Minutes_Template.docx', download: true },
     { title: 'Recurring 1:1 Notes', meta: 'Meetings \u203a One-on-One Minutes', route: 'meetings-1on1-recurring' },
     // resources
     { title: 'Brand Assets', meta: 'Resources', href: 'https://canopi407-my.sharepoint.com/:f:/g/personal/angela_canopi_work/IgC3JSp0HpBOSLVFFR4ujSnPAfpYlcfj-HFJf6T4Uf-6QeU?e=FIoTGv', external: true, keywords: 'logo design brand' },
