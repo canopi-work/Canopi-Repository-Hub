@@ -10,7 +10,8 @@ const modules = [
   'src/app/modules/03-knowledge-details.js',
   'src/app/modules/04-uploads-and-viewer.js',
   'src/app/modules/05-task-center.js',
-  'src/app/modules/06-home-and-router.js'
+  'src/app/modules/06-home-and-router.js',
+  'src/app/modules/07-home-and-router.js'
 ];
 fs.writeFileSync(path.join(root, 'src/app/main.js'), modules.map(f => fs.readFileSync(path.join(root, f), 'utf8')).join(''));
 console.log('Built src/app/main.js from ' + modules.length + ' source fragments.');
